@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061827">
+<title>لیگ قهرمانان پنالتی</title>
+<style>
+:root{--lime:#c8ff43;--gold:#ffd45e;--ink:#071b2b;--panel:#102d42;--line:#376176}
+*{box-sizing:border-box}body{margin:0;color:#f5fbff;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#2d6372,#0b293b 48%,#04121f 100%);min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{max-width:820px;margin:auto;padding:14px 13px 30px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand h1{margin:0;color:var(--lime);font-size:clamp(22px,5vw,32px)}.brand small{color:#b4cbd3}
+.wallet{border:1px solid #557888;background:#102e42;padding:8px 14px;border-radius:15px;text-align:center;min-width:105px}.wallet span{display:block;color:#a9c5d0;font-size:11px}.wallet b{font-size:23px;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.stat{background:#102c40;border:1px solid #31566a;border-radius:13px;padding:8px;text-align:center}.stat small{display:block;color:#a9c5d0;font-size:11px}.stat b{font-size:17px;color:#fff}
+.nav{display:flex;gap:8px;margin:12px 0}.nav button{flex:1;padding:12px;border:1px solid #31566a;background:#102d41;color:#d9edf3;border-radius:14px;font-weight:bold}.nav button.active{background:var(--lime);color:#142333}
+.panel{background:linear-gradient(145deg,#15364b,#0d2639);border:1px solid #31566a;border-radius:22px;padding:12px;box-shadow:0 14px 35px #0005}
+.hud{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:2px 3px 10px}.hud span{color:#b8d0d8;font-size:12px}
+.arena{position:relative;height:clamp(340px,70vw,490px);overflow:hidden;border:3px solid #e8f4dc;border-radius:17px;background:repeating-linear-gradient(0deg,#18814e 0 42px,#147447 42px 84px)}
+.arena:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.7%,#ffffff45 49.7% 50.3%,transparent 50.3%)}
+.stands{position:absolute;top:0;left:0;right:0;height:18%;background:repeating-linear-gradient(90deg,#243d4a 0 18px,#345366 18px 36px);opacity:.85}
+.lights{position:absolute;top:0;left:7%;right:7%;height:7px;background:#fff;box-shadow:0 0 15px 6px #fff9}
+.center{position:absolute;width:130px;height:130px;border:2px solid #ffffff50;border-radius:50%;left:50%;top:52%;transform:translate(-50%,-50%)}
+.box{position:absolute;left:11%;right:11%;top:4%;height:48%;border:3px solid #ffffffa8;border-top:0}
+.goal{position:absolute;top:5%;left:20%;right:20%;height:30%;border:7px solid #f8fff8;border-bottom:0;background:repeating-linear-gradient(90deg,#ffffff22 0 2px,transparent 2px 18px),repeating-linear-gradient(0deg,#ffffff22 0 2px,transparent 2px 18px);z-index:2}
+.keeper{position:absolute;z-index:4;top:13%;left:50%;width:75px;height:100px;transform:translateX(-50%);transition:left .28s,transform .28s}
+.khead{height:38px;width:38px;border-radius:50%;background:#c8875b;border:3px solid #38251f;margin:auto}
+.kbody{height:55px;width:68px;margin:-1px auto;background:#f1bd2d;border:3px solid #25333a;border-radius:16px 16px 8px 8px;position:relative}
+.kbody:before,.kbody:after{content:"";position:absolute;top:8px;width:27px;height:11px;background:#c8875b;border:2px solid #25333a;border-radius:10px}.kbody:before{left:-21px;transform:rotate(-30deg)}.kbody:after{right:-21px;transform:rotate(30deg)}
+.keeper.diveL{left:28%;transform:translateX(-50%) rotate(-24deg)}.keeper.diveR{left:72%;transform:translateX(-50%) rotate(24deg)}.keeper.diveC{transform:translateX(-50%) scale(1.08)}
+.ball{position:absolute;z-index:6;left:50%;bottom:18%;width:32px;height:32px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#fff 0 20%,#20252b 21% 33%,#fff 34% 56%,#20252b 57% 68%,#fff 69%);border:2px solid #18232b;box-shadow:0 4px 7px #0008}
+.ball.flyL{animation:flyL .62s cubic-bezier(.18,.7,.25,1) forwards}.ball.flyC{animation:flyC .62s cubic-bezier(.18,.7,.25,1) forwards}.ball.flyR{animation:flyR .62s cubic-bezier(.18,.7,.25,1) forwards}
+@keyframes flyL{to{left:29%;bottom:66%;transform:translateX(-50%) scale(.65)}}@keyframes flyC{to{left:50%;bottom:70%;transform:translateX(-50%) scale(.65)}}@keyframes flyR{to{left:71%;bottom:66%;transform:translateX(-50%) scale(.65)}}
+.shooter{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);width:100px;text-align:center;z-index:3}.avatar{width:85px;height:126px;display:block;margin:auto;filter:drop-shadow(0 5px 3px #0005)}.shooter b{display:inline-block;background:#082638e8;padding:5px 14px;border-radius:20px;font-size:13px}
+.status{min-height:34px;text-align:center;color:var(--gold);font-weight:bold;padding:9px 3px 3px}
+.directions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.dir{border:2px solid #47766d;background:#164a3b;color:white;border-radius:13px;padding:12px 4px;font-weight:bold}.dir.selected{outline:3px solid var(--lime);background:#236e4c}
+.action{width:100%;margin-top:11px;border:0;border-radius:14px;background:linear-gradient(90deg,#d5ff66,#a8ed32);color:#142333;font-weight:900;font-size:19px;padding:14px;box-shadow:0 5px 0 #628c24}.action:disabled{opacity:.5}
+.help{text-align:center;color:#a9c5d0;font-size:12px;line-height:1.8;margin:12px 2px 2px}
+.shop{display:none}.shop.visible{display:block}.game.hidden{display:none}
+.shop h2{color:var(--lime);margin:2px}.shop p{color:#a9c5d0;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.player-card{background:linear-gradient(145deg,#1b455b,#102d42);border:1px solid #426b7c;border-radius:17px;padding:10px;text-align:center}
+.player-card svg{height:120px;width:88px}.player-card h3{margin:2px 0 6px}.cost{color:var(--gold);font-weight:bold;font-size:13px}
+.player-card button{width:100%;border:0;border-radius:11px;padding:9px;background:var(--lime);font-weight:bold;color:#102334;margin-top:7px}.player-card button:disabled{background:#48616b;color:#d5e0e3}
+.player-card .toggle{background:#f0b84c}.player-card .toggle.off{background:#526b76;color:white}.badge{font-size:11px;color:#c7ff80;margin-top:6px;min-height:15px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);background:#071d2b;border:1px solid #7da7a9;color:white;padding:12px 18px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{text-align:center;color:#789aa8;font-size:11px;margin:15px 0}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<!-- Player figures intentionally have no eyes, eyebrows, nose or mouth. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="haaland"><circle cx="50" cy="27" r="20" fill="#e9b88c" stroke="#573d32" stroke-width="2"/><path d="M30 26Q28 2 52 4Q73 5 70 29L64 17Q48 12 34 25Z" fill="#e4d6ad"/><path d="M26 65Q50 53 74 65L84 111H16Z" fill="#65c6ee" stroke="#1b2b36" stroke-width="3"/><path d="M28 70L8 100M72 70L92 100" stroke="#e9b88c" stroke-width="10" stroke-linecap="round"/><path d="M36 110L32 130M64 110L68 130" stroke="#e9b88c" stroke-width="12" stroke-linecap="round"/><path d="M19 131H40M60 131H82" stroke="#f4f4f4" stroke-width="9" stroke-linecap="round"/></g>
+<g id="mbappe"><circle cx="50" cy="27" r="20" fill="#9b6244" stroke="#573d32" stroke-width="2"/><path d="M30 26Q30 4 52 5Q72 7 71 29L64 17Q49 12 35 24Z" fill="#242329"/><path d="M26 65Q50 53 74 65L84 111H16Z" fill="#263e91" stroke="#1b2b36" stroke-width="3"/><path d="M28 70L8 100M72 70L92 100" stroke="#9b6244" stroke-width="10" stroke-linecap="round"/><path d="M36 110L32 130M64 110L68 130" stroke="#9b6244" stroke-width="12" stroke-linecap="round"/><path d="M19 131H40M60 131H82" stroke="#f4f4f4" stroke-width="9" stroke-linecap="round"/></g>
+<g id="messi"><circle cx="50" cy="27" r="20" fill="#e4b58e" stroke="#573d32" stroke-width="2"/><path d="M29 27Q30 4 52 5Q73 6 72 29L64 17Q49 12 35 25Z" fill="#72513b"/><path d="M26 65Q50 53 74 65L84 111H16Z" fill="#75aee8" stroke="#1b2b36" stroke-width="3"/><path d="M28 70L8 100M72 70L92 100" stroke="#e4b58e" stroke-width="10" stroke-linecap="round"/><path d="M36 110L32 130M64 110L68 130" stroke="#e4b58e" stroke-width="12" stroke-linecap="round"/><path d="M19 131H40M60 131H82" stroke="#f4f4f4" stroke-width="9" stroke-linecap="round"/></g>
+<g id="ronaldo"><circle cx="50" cy="27" r="20" fill="#d6a17d" stroke="#573d32" stroke-width="2"/><path d="M30 26Q31 4 53 5Q73 7 72 28L64 17Q49 12 35 24Z" fill="#282321"/><path d="M26 65Q50 53 74 65L84 111H16Z" fill="#e9e9e9" stroke="#1b2b36" stroke-width="3"/><path d="M28 70L8 100M72 70L92 100" stroke="#d6a17d" stroke-width="10" stroke-linecap="round"/><path d="M36 110L32 130M64 110L68 130" stroke="#d6a17d" stroke-width="12" stroke-linecap="round"/><path d="M19 131H40M60 131H82" stroke="#f4f4f4" stroke-width="9" stroke-linecap="round"/></g>
+<g id="neymar"><circle cx="50" cy="27" r="20" fill="#c98e69" stroke="#573d32" stroke-width="2"/><path d="M29 27Q29 4 52 5Q76 8 71 30L65 17Q50 12 34 25Z" fill="#423326"/><path d="M26 65Q50 53 74 65L84 111H16Z" fill="#f3d54b" stroke="#1b2b36" stroke-width="3"/><path d="M28 70L8 100M72 70L92 100" stroke="#c98e69" stroke-width="10" stroke-linecap="round"/><path d="M36 110L32 130M64 110L68 130" stroke="#c98e69" stroke-width="12" stroke-linecap="round"/><path d="M19 131H40M60 131H82" stroke="#f4f4f4" stroke-width="9" stroke-linecap="round"/></g>
+<g id="pele"><circle cx="50" cy="27" r="20" fill="#8f583d" stroke="#573d32" stroke-width="2"/><path d="M30 26Q32 5 52 5Q70 5 71 27L65 18Q49 14 35 25Z" fill="#252323"/><path d="M26 65Q50 53 74 65L84 111H16Z" fill="#f4f4f4" stroke="#1b2b36" stroke-width="3"/><path d="M28 70L8 100M72 70L92 100" stroke="#8f583d" stroke-width="10" stroke-linecap="round"/><path d="M36 110L32 130M64 110L68 130" stroke="#8f583d" stroke-width="12" stroke-linecap="round"/><path d="M19 131H40M60 131H82" stroke="#f4f4f4" stroke-width="9" stroke-linecap="round"/></g>
+<g id="vinicius"><circle cx="50" cy="27" r="20" fill="#9b6244" stroke="#573d32" stroke-width="2"/><path d="M29 28Q28 2 52 4Q75 6 72 30L64 18Q48 12 34 25Z" fill="#17191d"/><path d="M26 65Q50 53 74 65L84 111H16Z" fill="#fff" stroke="#1b2b36" stroke-width="3"/><path d="M28 70L8 100M72 70L92 100" stroke="#9b6244" stroke-width="10" stroke-linecap="round"/><path d="M36 110L32 130M64 110L68 130" stroke="#9b6244" stroke-width="12" stroke-linecap="round"/><path d="M19 131H40M60 131H82" stroke="#f4f4f4" stroke-width="9" stroke-linecap="round"/></g>
+</defs></svg>
+<div class="wrap">
+<header><div class="brand"><h1>🏆 لیگ قهرمانان پنالتی</h1><small>ترکیبت را بساز؛ رکورد گل‌هایت را بالا ببر</small></div><div class="wallet"><span>امتیاز</span><b id="score">۰</b></div></header>
+<div class="stats"><div class="stat"><small>تعداد شوت</small><b id="shots">۰</b></div><div class="stat"><small>گل‌ها</small><b id="goals">۰</b></div><div class="stat"><small>درصد موفقیت</small><b id="rate">۰٪</b></div></div>
+<nav class="nav"><button id="gameTab" class="active">⚽ زمین بازی</button><button id="shopTab">🛒 فروشگاه و ترکیب</button></nav>
+<section class="panel game" id="game">
+<div class="hud"><b>ضربه پنالتی</b><span>زننده: <b id="playerLabel">هالند</b></span></div>
+<div class="arena"><div class="stands"></div><div class="lights"></div><div class="center"></div><div class="box"></div><div class="goal"></div>
+<div class="keeper" id="keeper"><div class="khead"></div><div class="kbody"></div></div><div class="ball" id="ball"></div>
+<div class="shooter"><svg class="avatar" id="avatar" viewBox="0 0 100 140"><use href="#haaland"/></svg><b id="avatarName">هالند</b></div></div>
+<div class="status" id="status">یک جهت انتخاب کن؛ شانس گل دقیقاً ۵۰٪ است!</div>
+<div class="directions"><button class="dir" data-dir="L">↖ چپ</button><button class="dir selected" data-dir="C">↑ وسط</button><button class="dir" data-dir="R">راست ↗</button></div>
+<button class="action" id="shoot">شوت بزن! ⚡</button>
+<p class="help">هر ضربه ۵۰٪ شانس گل دارد؛ نتیجه هر شوت مستقل و شانسی است. هر گل ۵۰ امتیاز می‌دهد.</p>
+</section>
+<section class="panel shop" id="shop"><h2 style="color:var(--lime);margin:3px">🛒 فروشگاه و مدیریت بازیکنان</h2><p>بازیکنان جدید بخر. بازیکنان خریداری‌شده را می‌توانی فعال یا غیرفعال کنی. هالند همیشه در مالکیتت باقی می‌ماند.</p><div class="grid" id="playersGrid"></div></section>
+<div class="foot">ذخیره خودکار روی همین مرورگر • نسخه موبایل و آفلاین</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const players=[
+{id:'haaland',name:'هالند',price:0},
+{id:'mbappe',name:'امباپه',price:100},
+{id:'messi',name:'مسی',price:350},
+{id:'ronaldo',name:'رونالدو',price:1000},
+{id:'neymar',name:'نیمار',price:50},
+{id:'pele',name:'پله',price:200},
+{id:'vinicius',name:'وینیسیوس',price:150}
+];
+const $=id=>document.getElementById(id), fa=n=>new Intl.NumberFormat('fa-IR').format(n);
+let score=Number(localStorage.getItem('league_score_v3')||0);
+let owned=JSON.parse(localStorage.getItem('league_owned_v3')||'["haaland"]');
+let enabled=JSON.parse(localStorage.getItem('league_enabled_v3')||'["haaland"]');
+let active=localStorage.getItem('league_active_v3')||'haaland';
+let shots=Number(localStorage.getItem('league_shots_v3')||0),goals=Number(localStorage.getItem('league_goals_v3')||0);
+if(!Array.isArray(owned))owned=['haaland'];if(!Array.isArray(enabled))enabled=['haaland'];
+if(!owned.includes('haaland'))owned.unshift('haaland');if(!enabled.includes('haaland'))enabled.unshift('haaland');
+if(!owned.includes(active)||!enabled.includes(active))active='haaland';
+let direction='C',busy=false;
+function save(){localStorage.setItem('league_score_v3',score);localStorage.setItem('league_owned_v3',JSON.stringify(owned));localStorage.setItem('league_enabled_v3',JSON.stringify(enabled));localStorage.setItem('league_active_v3',active);localStorage.setItem('league_shots_v3',shots);localStorage.setItem('league_goals_v3',goals)}
+function player(){return players.find(p=>p.id===active)||players[0]}
+function stats(){ $('score').textContent=fa(score);$('shots').textContent=fa(shots);$('goals').textContent=fa(goals);$('rate').textContent=fa(shots?Math.round(goals/shots*100):0)+'٪';}
+function avatar(){const p=player();$('avatar').innerHTML=`<use href="#${p.id}"/>`;$('avatarName').textContent=p.name;$('playerLabel').textContent=p.name;}
+function render(){stats();avatar();renderShop()}
+function renderShop(){
+ $('playersGrid').innerHTML=players.map(p=>{
+ const has=owned.includes(p.id),on=enabled.includes(p.id),isH=p.id==='haaland';
+ let controls='';
+ if(!has)controls=`<button data-buy="${p.id}" ${score<p.price?'disabled':''}>خرید بازیکن</button>`;
+ else controls=`<button data-select="${p.id}" ${!on?'disabled':''}>${active===p.id?'بازیکن انتخاب‌شده ✓':'انتخاب برای پنالتی'}</button><button class="toggle ${on?'':'off'}" data-toggle="${p.id}" ${isH?'disabled':''}>${isH?'همیشه در ترکیب':'بازیکن '+(on?'فعال':'غیرفعال')}</button>`;
+ return `<article class="player-card"><svg viewBox="0 0 100 140"><use href="#${p.id}"/></svg><h3>${p.name}</h3><div class="cost">${p.price?fa(p.price)+' امتیاز ⭐':'بازیکن اولیه'}</div><div class="badge">${has?(on?'فعال ✓':'غیرفعال'):'قابل خرید'}</div>${controls}</article>`;
+ }).join('');
+}
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2100)}
+function tab(which){const g=which==='game';$('game').classList.toggle('hidden',!g);$('shop').classList.toggle('visible',!g);$('gameTab').classList.toggle('active',g);$('shopTab').classList.toggle('active',!g)}
+$('gameTab').onclick=()=>tab('game');$('shopTab').onclick=()=>tab('shop');
+document.querySelectorAll('.dir').forEach(b=>b.onclick=()=>{if(busy)return;direction=b.dataset.dir;document.querySelectorAll('.dir').forEach(x=>x.classList.toggle('selected',x===b));$('status').textContent='جهت شوت انتخاب شد؛ شوت بزن!'});
+$('shoot').onclick=()=>{
+ if(busy)return;if(!enabled.includes(active)){toast('این بازیکن غیرفعال است؛ از فروشگاه فعالش کن.');return;}
+ busy=true;$('shoot').disabled=true;
+ const ball=$('ball'),keeper=$('keeper');ball.className='ball';keeper.className='keeper';void ball.offsetWidth;
+ const guess=['L','C','R'][Math.floor(Math.random()*3)];
+ const goal=Math.random()<0.5; // دقیقاً 50% احتمال گل، مستقل از جهت و شیرجه
+ ball.classList.add('fly'+direction);keeper.classList.add('dive'+guess);
+ $('status').textContent='شوووتــــ! ⚽';
+ setTimeout(()=>{
+ shots++;
+ if(goal){goals++;score+=50;$('status').textContent='گــــــــل! +۵۰ امتیاز ⭐';toast('گل شد! ۵۰ امتیاز گرفتی.');}
+ else{$('status').textContent=guess===direction?'دروازه‌بان توپ را گرفت! 🧤':'شوت به بیرون رفت! دوباره تلاش کن.';toast('این بار گل نشد؛ شانس بعدی!');}
+ save();render();
+ setTimeout(()=>{ball.className='ball';keeper.className='keeper';busy=false;$('shoot').disabled=false;},500);
+ },680);
+};
+$('playersGrid').onclick=e=>{
+ const buy=e.target.dataset.buy,select=e.target.dataset.select,toggle=e.target.dataset.toggle;
+ if(buy){const p=players.find(x=>x.id===buy);if(!p||owned.includes(buy))return;if(score<p.price){toast('امتیاز کافی نداری!');return;}score-=p.price;owned.push(buy);enabled.push(buy);active=buy;save();render();toast(p.name+' خریداری شد؛ هالند هم در مالکیتت ماند!');}
+ if(select){if(!owned.includes(select)||!enabled.includes(select))return;active=select;save();render();toast('بازیکن فعال: '+player().name);tab('game');}
+ if(toggle){if(toggle==='haaland')return;if(!owned.includes(toggle))return;
+   if(enabled.includes(toggle)){enabled=enabled.filter(x=>x!==toggle);if(active===toggle)active='haaland';toast('بازیکن غیرفعال شد.');}
+   else{enabled.push(toggle);toast('بازیکن دوباره فعال شد.');}
+   if(!enabled.includes('haaland'))enabled.push('haaland');save();render();
+ }
+};
+render();
+</script>
+</body></html>
